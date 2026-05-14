@@ -165,9 +165,47 @@
     margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--gray-light);
     display: flex; justify-content: space-between; color: var(--gray); font-size: 11px;
   }
+
+  /* === MODE ANIMATEUR === */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: block !important; }
+  body.is-admin .admin-only.animator { display: block !important; }
+  .admin-badge {
+    display: none;
+    position: fixed; top: 10px; left: 10px; z-index: 999;
+    padding: 4px 10px; background: var(--navy); color: #fff;
+    border-radius: 3px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  body.is-admin .admin-badge { display: inline-block; }
+
+  /* Bouton "Ouvrir en mode animateur" sous chaque QR */
+  .admin-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: var(--navy); color: #fff;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; border-radius: 3px;
+    text-decoration: none; transition: background 0.12s;
+  }
+  .admin-link:hover { background: var(--orange); }
+  body:not(.is-admin) .admin-link { display: none; }
 </style>
 </head>
 <body>
+
+<!-- Détection du mode animateur via ?admin=1 dans l'URL -->
+<script>
+  if (new URLSearchParams(location.search).get('admin') === '1') {
+    document.body.classList.add('is-admin');
+  }
+</script>
+
+<!-- Badge mode animateur (visible uniquement en is-admin) -->
+<span class="admin-badge">Mode animateur</span>
+
 <div class="app">
 
   <div class="statusbar" id="statusbar" style="display:none">
@@ -222,6 +260,7 @@
       <div class="qr-block">
         <div class="qr" id="qr1"></div>
         <div class="url-line"><a id="link1" href="#" target="_blank"></a></div>
+        <a class="admin-link" id="adminLink1" href="#" target="_blank">Ouvrir en mode animateur</a>
       </div>
 
       <div class="stat-row">
@@ -249,6 +288,7 @@
       <div class="qr-block">
         <div class="qr" id="qr2"></div>
         <div class="url-line"><a id="link2" href="#" target="_blank"></a></div>
+        <a class="admin-link" id="adminLink2" href="#" target="_blank">Ouvrir en mode animateur</a>
       </div>
 
       <div class="stat-row">
@@ -268,7 +308,12 @@
   <div class="animator">
     <h2>Pour l'animateur</h2>
     <p>Cette page se trouve à l'URL de base. Elle sert au cadrage et au pilotage de la séance : on y voit en temps réel le nombre de participants connectés et l'état d'avancement des deux ateliers. <strong>À projeter en début de séance</strong> pour distribuer les QR codes, puis en fin de séance pour la lecture collective.</p>
-    <p class="small">Pour changer le code de session (par exemple pour un autre CoSIE ou pour une répétition), saisir ci-dessous le nouveau code et valider. Les participants devront alors scanner les nouveaux QR codes.</p>
+    <p class="small">Les participants scannent les QR codes ci-dessus pour rejoindre les ateliers. Pour accéder aux contrôles d'animation (charger une démo, mettre en mode présentation, exporter en PDF, réinitialiser), ouvrez les ateliers via les boutons « Ouvrir en mode animateur » ci-dessus.</p>
+  </div>
+
+  <div class="animator admin-only">
+    <h2>Changer de session</h2>
+    <p class="small">Pour basculer sur un autre CoSIE ou une répétition. Les participants devront scanner les nouveaux QR codes.</p>
     <form class="session-form" onsubmit="return changeSession(event)">
       <input type="text" id="newSession" placeholder="cosie-28mai-2026" pattern="[a-z0-9_-]+" autocomplete="off">
       <button type="submit">Changer de session</button>
@@ -315,6 +360,12 @@
   document.getElementById("link1").textContent = url1;
   document.getElementById("link2").href = url2;
   document.getElementById("link2").textContent = url2;
+
+  // Liens admin (visible uniquement en mode animateur)
+  const adminUrl1 = baseUrl + "/atelier1.html?admin=1#" + SESSION_ID;
+  const adminUrl2 = baseUrl + "/atelier2.html?admin=1#" + SESSION_ID;
+  document.getElementById("adminLink1").href = adminUrl1;
+  document.getElementById("adminLink2").href = adminUrl2;
 
   // QR codes
   function makeQR(elId, url) {

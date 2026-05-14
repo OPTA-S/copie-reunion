@@ -186,6 +186,20 @@
   body.present .panel:not(.consigne), body.present .actions, body.present .signature { display: none; }
   body.present .layout { grid-template-columns: 280px 1fr; }
 
+  /* === MODE ANIMATEUR : contrôles sensibles masqués sauf si ?admin=1 dans l'URL === */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: block !important; }
+  body.is-admin .admin-only.actions { display: flex !important; }
+  .admin-badge {
+    display: none;
+    position: fixed; top: 10px; left: 10px; z-index: 999;
+    padding: 4px 10px; background: var(--navy); color: #fff;
+    border-radius: 3px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  body.is-admin .admin-badge { display: inline-block; }
+
   /* Bouton de sortie du mode présentation (visible uniquement en mode présent) */
   .exit-present {
     display: none;
@@ -288,6 +302,16 @@
 </style>
 </head>
 <body>
+<!-- Détection du mode animateur via ?admin=1 dans l'URL -->
+<script>
+  if (new URLSearchParams(location.search).get('admin') === '1') {
+    document.body.classList.add('is-admin');
+  }
+</script>
+
+<!-- Badge mode animateur (visible uniquement en is-admin) -->
+<span class="admin-badge">Mode animateur</span>
+
 <!-- Bouton de sortie du mode présentation -->
 <button class="exit-present" onclick="togglePresent()" title="Quitter le mode présentation (Échap)">
   &#10005; Quitter présentation
@@ -342,7 +366,7 @@
         <div class="my-list" id="myList"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel admin-only">
         <h2>Actions animateur</h2>
         <div class="actions">
           <button onclick="loadDemo()">Charger démo</button>
