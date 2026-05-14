@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "sessions": {
+      "$sessionId": {
+        ".read": "$sessionId.matches(/^[a-z0-9_-]{2,60}$/)",
+        ".write": "$sessionId.matches(/^[a-z0-9_-]{2,60}$/)",
+
+        "presence": {
+          "$anonId": {
+            ".validate": "newData.hasChild('joined')",
+            "joined": { ".validate": "newData.isNumber()" },
+            "atelier": { ".validate": "newData.isString() && newData.val().length < 8" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "structures": {
+          "$structId": {
+            ".validate": "newData.hasChildren(['id','nom','color'])",
+            "id":    { ".validate": "newData.isString() && newData.val().length < 40" },
+            "nom":   { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+            "color": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+            "order": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "placements": {
+          "$placKey": {
+            ".validate": "newData.hasChildren(['structureId','champ','zone'])",
+            "structureId": { ".validate": "newData.isString() && newData.val().length < 40" },
+            "champ":       { ".validate": "newData.isString() && newData.val().length <= 80" },
+            "zone":        { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "owner":       { ".validate": "newData.isString() && newData.val().length < 40" },
+            "ts":          { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "words": {
+          "$wordKey": {
+            ".validate": "newData.hasChildren(['text','normalized'])",
+            "text":       { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+            "normalized": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+            "owner":      { ".validate": "newData.isString() && newData.val().length < 40" },
+            "ts":         { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "$other": { ".validate": false }
+      }
+    },
+
+    "$other": { ".validate": false }
+  }
+}

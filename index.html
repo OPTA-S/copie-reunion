@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoSIE Région Réunion — 28 mai 2026 — Séquence d'ouverture</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #002D69;
+    --orange: #FF6600;
+    --orange-light: #EFAB7D;
+    --blue-light: #A4BBD8;
+    --gray-dark: #3C3C3C;
+    --gray: #999999;
+    --gray-light: #E5E5E5;
+    --bg: #FFFFFF;
+    --bg-soft: #F7F7F7;
+    --green: #2E8B57;
+    --red: #C0392B;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--gray-dark);
+    font-family: "Arial Narrow", "Arial", system-ui, sans-serif;
+    font-size: 14px;
+  }
+  .app { max-width: 1500px; margin: 0 auto; padding: 24px 28px 60px; }
+
+  /* STATUS BAR */
+  .statusbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 14px; margin-bottom: 14px;
+    background: var(--bg-soft); border-radius: 4px;
+    font-size: 12px; color: var(--gray-dark);
+  }
+  .statusbar .dot-status { width: 8px; height: 8px; border-radius: 50%; background: var(--gray); flex-shrink: 0; }
+  .statusbar.connected .dot-status { background: var(--green); box-shadow: 0 0 0 3px rgba(46,139,87,0.18); }
+  .statusbar.offline .dot-status { background: var(--red); }
+  .statusbar .session-info { flex: 1; }
+  .statusbar .session-info strong { color: var(--navy); }
+  .statusbar .session-code {
+    padding: 2px 8px; background: #fff; border: 1px solid var(--gray-light);
+    border-radius: 3px; font-family: ui-monospace, Menlo, monospace;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .statusbar .session-code:hover { border-color: var(--orange); color: var(--orange); }
+  .statusbar .copied { color: var(--green); font-weight: 700; }
+
+  .banner {
+    background: #FFF6EF; border-left: 4px solid var(--orange);
+    padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
+  }
+  .banner strong { color: var(--navy); }
+
+  header.top {
+    display: flex; align-items: center; gap: 18px;
+    padding-bottom: 14px; border-bottom: 3px solid var(--orange); margin-bottom: 6px;
+  }
+  header.top .brand { font-weight: 700; color: var(--gray); font-size: 16px; letter-spacing: 1px; }
+  header.top .title-block { flex: 1; }
+  header.top h1 {
+    margin: 0; color: var(--navy); text-transform: uppercase;
+    font-size: 22px; letter-spacing: 0.4px; font-weight: 700;
+  }
+  header.top .subtitle { color: var(--orange); font-weight: 700; font-size: 14px; margin-top: 2px; }
+  header.top .meta { color: var(--gray); font-size: 12px; margin-top: 4px; }
+  .accent-bar { height: 4px; background: var(--orange-light); margin-bottom: 24px; }
+
+  /* SESSION HERO */
+  .session-hero {
+    background: var(--navy); color: #fff; padding: 28px 32px;
+    border-radius: 4px; margin-bottom: 26px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+  }
+  .session-hero .title {
+    color: var(--orange-light); font-size: 14px; font-style: italic; margin-bottom: 4px;
+  }
+  .session-hero .code {
+    font-size: 36px; font-weight: 700; font-family: ui-monospace, Menlo, monospace;
+    letter-spacing: 1px;
+  }
+  .session-hero .meta { color: var(--blue-light); font-size: 13px; margin-top: 10px; line-height: 1.4; }
+  .session-hero .stat-block { text-align: right; }
+  .session-hero .stat-num { font-size: 56px; font-weight: 700; color: var(--orange); line-height: 1; font-variant-numeric: tabular-nums; }
+  .session-hero .stat-label { color: var(--blue-light); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px; }
+
+  /* ATELIERS GRID */
+  .ateliers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 900px) { .ateliers { grid-template-columns: 1fr; } }
+
+  .atelier-card {
+    background: #fff; border: 1px solid var(--gray-light); border-radius: 6px;
+    padding: 24px; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .atelier-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--orange);
+  }
+  .atelier-card .num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--orange); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700; margin-bottom: 12px;
+  }
+  .atelier-card h2 {
+    margin: 0 0 4px; color: var(--navy); font-size: 20px; text-transform: uppercase;
+    letter-spacing: 0.4px; line-height: 1.2;
+  }
+  .atelier-card .sub { color: var(--orange); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .atelier-card .desc { color: var(--gray-dark); font-size: 13px; line-height: 1.45; margin: 8px 0 14px; }
+  .atelier-card .duree {
+    display: inline-block; padding: 2px 10px; background: var(--bg-soft);
+    color: var(--navy); font-weight: 700; border-radius: 12px; font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .atelier-card .qr-block {
+    background: var(--bg-soft); padding: 16px; border-radius: 4px; text-align: center;
+    margin-top: auto;
+  }
+  .atelier-card .qr-block .qr {
+    display: inline-block; padding: 8px; background: #fff;
+    border: 1px solid var(--gray-light); border-radius: 3px;
+  }
+  .atelier-card .qr-block .url-line {
+    margin-top: 10px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; color: var(--gray-dark); word-break: break-all;
+  }
+  .atelier-card .qr-block .url-line a { color: var(--orange); }
+  .atelier-card .stat-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    margin-top: 16px;
+  }
+  .atelier-card .stat-row .s-card {
+    background: var(--bg-soft); padding: 10px 12px; border-left: 3px solid var(--orange);
+  }
+  .atelier-card .stat-row .s-num { font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
+  .atelier-card .stat-row .s-label { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
+
+  /* ANIMATOR SECTION */
+  .animator {
+    background: var(--bg-soft); padding: 18px 22px; border-left: 4px solid var(--orange);
+    margin-top: 24px;
+  }
+  .animator h2 { margin: 0 0 8px; color: var(--navy); font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .animator p { margin: 0 0 8px; line-height: 1.45; }
+  .animator .small { color: var(--gray); font-size: 12px; font-style: italic; }
+
+  .session-form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .session-form input {
+    flex: 1; min-width: 180px; padding: 8px 10px; border: 1px solid var(--gray-light); border-radius: 4px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 13px;
+  }
+  .session-form input:focus { outline: none; border-color: var(--orange); }
+  .session-form button {
+    padding: 8px 14px; background: var(--navy); color: #fff; border: 0;
+    font-family: inherit; font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+    border-radius: 4px;
+  }
+  .session-form button:hover { background: var(--orange); }
+
+  .signature {
+    margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--gray-light);
+    display: flex; justify-content: space-between; color: var(--gray); font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="statusbar" id="statusbar" style="display:none">
+    <div class="dot-status"></div>
+    <div class="session-info">
+      <strong id="connState">Connexion…</strong>
+      <span id="usersInfo"></span>
+    </div>
+    <div>Session : <span class="session-code" id="sessionCode" title="Cliquez pour copier le lien"></span></div>
+  </div>
+
+  <div class="banner" id="bannerLocal" style="display:none">
+    <strong>Mode local.</strong> Cette page n'est pas connectée à Firebase. Voir le <code>README.md</code> pour activer la synchronisation multi-utilisateurs.
+  </div>
+
+  <header class="top">
+    <div class="brand">OPTA<span style="color: var(--orange)">S</span></div>
+    <div class="title-block">
+      <h1>CoSIE Région Réunion — Séquence d'ouverture</h1>
+      <div class="subtitle">Tableau de bord animateur · Première réunion 2026</div>
+      <div class="meta">Jeudi 28 mai 2026 · Durée 20 minutes · Animation DGA DEI</div>
+    </div>
+  </header>
+  <div class="accent-bar"></div>
+
+  <div class="session-hero">
+    <div>
+      <div class="title">Code de session</div>
+      <div class="code" id="heroCode">cosie-28mai-2026</div>
+      <div class="meta">
+        Ce code est partagé par les deux ateliers. Les participants se connectent via les QR codes ci-dessous — pas de compte à créer, pas d'application à installer.
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num" id="heroUsers">0</div>
+      <div class="stat-label">Participants connectés</div>
+    </div>
+  </div>
+
+  <div class="ateliers">
+
+    <!-- ATELIER 1 -->
+    <div class="atelier-card">
+      <div class="num">1</div>
+      <h2>L'opportunité internationale 2026</h2>
+      <div class="sub">Question ouverte — Nuage de mots collaboratif</div>
+      <div class="duree">5 minutes</div>
+      <div class="desc">
+        Chaque participant scanne le QR code et saisit en un ou deux mots ce qui lui paraît être la principale opportunité internationale à saisir pour La Réunion en 2026. Le nuage se construit en direct.
+      </div>
+
+      <div class="qr-block">
+        <div class="qr" id="qr1"></div>
+        <div class="url-line"><a id="link1" href="#" target="_blank"></a></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="s-card">
+          <div class="s-num" id="stat1Total">0</div>
+          <div class="s-label">Contributions</div>
+        </div>
+        <div class="s-card">
+          <div class="s-num" id="stat1Unique">0</div>
+          <div class="s-label">Idées distinctes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATELIER 2 -->
+    <div class="atelier-card">
+      <div class="num">2</div>
+      <h2>Où vous situez-vous dans la chaîne ?</h2>
+      <div class="sub">Cartographie collective de l'écosystème</div>
+      <div class="duree">10 minutes</div>
+      <div class="desc">
+        Chaque structure scanne le QR code, sélectionne son nom dans la légende et dépose une à trois pastilles sur la matrice champs d'intervention × zones géographiques. La carte se construit en direct.
+      </div>
+
+      <div class="qr-block">
+        <div class="qr" id="qr2"></div>
+        <div class="url-line"><a id="link2" href="#" target="_blank"></a></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="s-card">
+          <div class="s-num" id="stat2Pastilles">0</div>
+          <div class="s-label">Pastilles déposées</div>
+        </div>
+        <div class="s-card">
+          <div class="s-num" id="stat2Struct">0</div>
+          <div class="s-label">Structures actives</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="animator">
+    <h2>Pour l'animateur</h2>
+    <p>Cette page se trouve à l'URL de base. Elle sert au cadrage et au pilotage de la séance : on y voit en temps réel le nombre de participants connectés et l'état d'avancement des deux ateliers. <strong>À projeter en début de séance</strong> pour distribuer les QR codes, puis en fin de séance pour la lecture collective.</p>
+    <p class="small">Pour changer le code de session (par exemple pour un autre CoSIE ou pour une répétition), saisir ci-dessous le nouveau code et valider. Les participants devront alors scanner les nouveaux QR codes.</p>
+    <form class="session-form" onsubmit="return changeSession(event)">
+      <input type="text" id="newSession" placeholder="cosie-28mai-2026" pattern="[a-z0-9_-]+" autocomplete="off">
+      <button type="submit">Changer de session</button>
+    </form>
+  </div>
+
+  <div class="signature">
+    <span>OPTA-S · Conception séquence d'ouverture du CoSIE</span>
+    <span>Charte graphique OPTA-S 2026</span>
+  </div>
+
+</div>
+
+<script>
+  window.FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCIfbqgaD0TGu8YB00HFKIQ8G_FkcVsjuM",
+    authDomain: "opta-s.firebaseapp.com",
+    databaseURL: "https://opta-s-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "opta-s",
+    storageBucket: "opta-s.firebasestorage.app",
+    messagingSenderId: "745544851810",
+    appId: "1:745544851810:web:bd04451751d3ce06e84c3b"
+  };
+</script>
+
+<!-- QR code generator -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script>
+  const SESSION_ID = (location.hash.slice(1) || "cosie-28mai-2026").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const cfg = window.FIREBASE_CONFIG;
+  const IS_FIREBASE = cfg && cfg.apiKey && cfg.apiKey !== "REPLACE_ME";
+
+  const baseUrl = location.origin + location.pathname.replace(/index\.html$/i, "").replace(/\/$/, "");
+  const url1 = baseUrl + "/atelier1.html#" + SESSION_ID;
+  const url2 = baseUrl + "/atelier2.html#" + SESSION_ID;
+
+  document.getElementById("heroCode").textContent = SESSION_ID;
+  document.getElementById("link1").href = url1;
+  document.getElementById("link1").textContent = url1;
+  document.getElementById("link2").href = url2;
+  document.getElementById("link2").textContent = url2;
+
+  // QR codes
+  function makeQR(elId, url) {
+    const container = document.getElementById(elId);
+    container.innerHTML = "";
+    new QRCode(container, {
+      text: url,
+      width: 168, height: 168,
+      colorDark: "#002D69", colorLight: "#FFFFFF",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+  makeQR("qr1", url1);
+  makeQR("qr2", url2);
+
+  // Changement de session
+  function changeSession(ev) {
+    ev.preventDefault();
+    const val = document.getElementById("newSession").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    if (!val) return false;
+    location.hash = val;
+    location.reload();
+    return false;
+  }
+
+  // === FIREBASE ===
+  let db = null, sessionRef = null;
+
+  if (IS_FIREBASE) {
+    document.getElementById("statusbar").style.display = "flex";
+    initFirebase();
+  } else {
+    document.getElementById("bannerLocal").style.display = "block";
+  }
+
+  function initFirebase() {
+    try {
+      firebase.initializeApp(cfg);
+      db = firebase.database();
+      sessionRef = db.ref("sessions/" + SESSION_ID);
+
+      // Connection state
+      db.ref(".info/connected").on("value", snap => {
+        const bar = document.getElementById("statusbar");
+        if (snap.val() === true) {
+          bar.classList.remove("offline"); bar.classList.add("connected");
+          document.getElementById("connState").textContent = "Connecté en temps réel.";
+        } else {
+          bar.classList.remove("connected"); bar.classList.add("offline");
+          document.getElementById("connState").textContent = "Hors ligne — reconnexion…";
+        }
+      });
+
+      // Présence
+      sessionRef.child("presence").on("value", snap => {
+        const val = snap.val() || {};
+        const n = Object.keys(val).length;
+        document.getElementById("heroUsers").textContent = n;
+        document.getElementById("usersInfo").textContent =
+          " · " + n + " connecté" + (n > 1 ? "s" : "") + ".";
+      });
+
+      // Stats atelier 1
+      sessionRef.child("words").on("value", snap => {
+        const v = snap.val() || {};
+        const arr = Object.values(v);
+        document.getElementById("stat1Total").textContent = arr.length;
+        const norms = new Set(arr.map(w => w.normalized));
+        document.getElementById("stat1Unique").textContent = norms.size;
+      });
+
+      // Stats atelier 2
+      sessionRef.child("placements").on("value", snap => {
+        const v = snap.val() || {};
+        const arr = Object.values(v);
+        document.getElementById("stat2Pastilles").textContent = arr.length;
+        const structIds = new Set(arr.map(p => p.structureId));
+        document.getElementById("stat2Struct").textContent = structIds.size;
+      });
+
+      // Copier code session
+      const codeEl = document.getElementById("sessionCode");
+      codeEl.textContent = SESSION_ID;
+      codeEl.onclick = () => {
+        navigator.clipboard?.writeText(location.href).then(() => {
+          codeEl.classList.add("copied");
+          const orig = codeEl.textContent;
+          codeEl.textContent = "Lien copié ✓";
+          setTimeout(() => { codeEl.textContent = orig; codeEl.classList.remove("copied"); }, 1500);
+        });
+      };
+
+    } catch (err) {
+      console.error("Firebase init error", err);
+      document.getElementById("connState").textContent = "Erreur Firebase. Vérifiez la config.";
+    }
+  }
+</script>
+</body>
+</html>
